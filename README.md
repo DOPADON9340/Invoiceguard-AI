@@ -443,9 +443,9 @@ InvoiceGuard AI is a functional prototype demonstrating how AI-assisted document
 
 **Demo video:** [Insert video link]
 
-**Live application:** [Insert deployed application link, if available]
+**Live application:** https://invoiceguard-ai-pi.vercel.app/
 
-**GitHub repository:** [Insert GitHub repository link]
+**GitHub repository:** https://github.com/DOPADON9340/Invoiceguard-AI
 
 The demonstration covers invoice extraction, financial validation, duplicate detection, manual corrections, human approval and audit history.
 
