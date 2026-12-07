@@ -1,17 +1,26 @@
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional
 from decimal import Decimal
 
 
+
 class LineItem(BaseModel):
-    description: Optional[str] = None
-    hsn_sac: Optional[str] = None
-    quantity: Optional[Decimal] = None
-    unit_price: Optional[Decimal] = None
-    discount: Optional[Decimal] = None
-    tax_rate: Optional[Decimal] = None
-    amount: Optional[Decimal] = None
+    description: str | None = None
+    hsn_sac: str | None = None
+    quantity: Decimal | None = None
+    unit_price: Decimal | None = None
+    discount: Decimal | None = None
+    tax_rate: Decimal | None = None
+    amount: Decimal | None = None
+
+    @field_validator("tax_rate", mode="before")
+    @classmethod
+    def normalize_tax_rate(cls, value):
+        if isinstance(value, str):
+            return value.strip().removesuffix("%").strip()
+        return value
+
 
 
 class Invoice(BaseModel):
